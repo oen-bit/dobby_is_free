@@ -1,0 +1,6 @@
+spring.application.name=dobby
+jwt:
+  # HS256 알고리즘은 최소 32바이트(256비트) 이상의 문자열이 필요합니다.
+  secret: dobby-capstone-design-jwt-secret-key-2026-project-auth
+  access-token-expiration: 3600000      # 1시간 (밀리초 단위)
+  refresh-token-expiration: 1209600000  # 14일 (밀리초 단위)
