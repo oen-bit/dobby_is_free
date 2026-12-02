@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum UserType {
     INDIVIDUAL("개인 임차인"),
+    LANDLORD("임대인(집주인)"),
     BUSINESS("기업 회원");
 
     private final String description;

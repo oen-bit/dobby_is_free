@@ -35,3 +35,6 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### 업로드 이미지 (로컬 임시 저장소) ###
+/uploads/

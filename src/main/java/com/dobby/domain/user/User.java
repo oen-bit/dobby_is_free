@@ -44,11 +44,44 @@ public class User {
     @Column(name = "business_sector", length = 30)
     private BusinessSector businessSector;
 
+    // --- 수리업체(REPAIR) 활동 지역: 이 반경 안의 수리 요청만 조회/입찰 가능 ---
+    @Column(name = "service_address", length = 200)
+    private String serviceAddress;
+
+    @Column(name = "service_latitude")
+    private Double serviceLatitude;
+
+    @Column(name = "service_longitude")
+    private Double serviceLongitude;
+
+    @Column(name = "service_radius_km")
+    private Integer serviceRadiusKm;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
     @PrePersist
     public void prePersist() {
         this.createdAt = LocalDateTime.now();
+    }
+
+    public boolean isRepairBusiness() {
+        return userType == UserType.BUSINESS && businessSector == BusinessSector.REPAIR;
+    }
+
+    public boolean hasServiceArea() {
+        return serviceLatitude != null && serviceLongitude != null && serviceRadiusKm != null;
+    }
+
+    public void updateServiceArea(String address, double latitude, double longitude, int radiusKm) {
+        this.serviceAddress = address;
+        this.serviceLatitude = latitude;
+        this.serviceLongitude = longitude;
+        this.serviceRadiusKm = radiusKm;
+    }
+
+    /** 화면에 노출할 이름: 업체면 상호명, 아니면 이름 */
+    public String getDisplayName() {
+        return companyName != null ? companyName : name;
     }
 }

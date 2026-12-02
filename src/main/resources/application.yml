@@ -1,6 +1,32 @@
-spring.application.name=dobby
+spring:
+  application:
+    name: dobby
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/dobby?serverTimezone=Asia/Seoul&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update        # 개발 단계용. 배포 전에는 validate 로 바꾸세요.
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 100   # 사진 목록(imageUrls) 등 지연 로딩 N+1 완화
+    show-sql: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 60MB
+
+# 업로드 이미지 임시 저장 폴더 (S3 연동 전까지). git 에는 올라가지 않음
+file:
+  upload-dir: ${FILE_UPLOAD_DIR:./uploads}
+
 jwt:
   # HS256 알고리즘은 최소 32바이트(256비트) 이상의 문자열이 필요합니다.
-  secret: dobby-capstone-design-jwt-secret-key-2026-project-auth
+  # 실제 값은 환경변수 JWT_SECRET 으로 주입하고, 아래 기본값은 로컬 개발용으로만 사용하세요.
+  secret: ${JWT_SECRET:dobby-capstone-design-jwt-secret-key-2026-project-auth}
   access-token-expiration: 3600000      # 1시간 (밀리초 단위)
   refresh-token-expiration: 1209600000  # 14일 (밀리초 단위)
